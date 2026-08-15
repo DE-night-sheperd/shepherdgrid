@@ -7,6 +7,7 @@ import { RiskBadge } from '@/components/risk-badge'
 import { SignalStatusPill } from '@/components/signal-status'
 import { SeriesChart } from '@/components/series-chart'
 import { GistmChecklist } from '@/components/gistm-checklist'
+import { FacilityDronePanel } from '@/components/facility-drone-panel'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { ALERTS, FACILITIES } from '@/lib/facilities'
@@ -117,6 +118,8 @@ export default async function FacilityDetailPage({
             />
           </Card>
         </div>
+
+        <FacilityDronePanel facilityId={facility.id} />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Signals */}

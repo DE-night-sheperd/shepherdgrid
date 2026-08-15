@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutGrid, MapIcon, TriangleAlert } from 'lucide-react'
+import { LayoutGrid, MapIcon, TriangleAlert, Waypoints } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
 const NAV = [
   { href: '/', label: 'Dashboard', icon: LayoutGrid },
   { href: '/map', label: 'Map', icon: MapIcon },
+  { href: '/drones', label: 'Drone mesh', icon: Waypoints },
   { href: '/alerts', label: 'Alerts', icon: TriangleAlert },
 ]
 
