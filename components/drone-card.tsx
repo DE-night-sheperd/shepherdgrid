@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Battery, Plane } from 'lucide-react'
+import { Battery, Plane, Radio } from 'lucide-react'
 
 import { Card } from '@/components/ui/card'
 import { DroneStatusPill } from '@/components/mesh-status'
@@ -48,13 +48,21 @@ export function DroneCard({ drone, showFacility = true }: { drone: Drone; showFa
         </div>
       </div>
 
-      <div className="mt-3 border-t border-border pt-2.5 text-[0.7rem] text-muted-foreground">
-        <p>{drone.operatorTeam} · {drone.homeBase}</p>
-        {showFacility && facility && (
-          <Link href={`/facility/${facility.id}`} className="mt-1 inline-block font-medium text-primary hover:underline">
-            {facility.name} →
-          </Link>
-        )}
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-[0.7rem] text-muted-foreground">
+        <div>
+          <p>{drone.operatorTeam} · {drone.homeBase}</p>
+          {showFacility && facility && (
+            <Link href={`/facility/${facility.id}`} className="mt-1 inline-block font-medium text-primary hover:underline">
+              {facility.name} →
+            </Link>
+          )}
+        </div>
+        <Link
+          href={`/drones/${drone.id}`}
+          className="flex shrink-0 items-center gap-1 rounded-lg border border-primary/40 bg-primary/10 px-2 py-1 font-medium text-primary hover:bg-primary/20"
+        >
+          <Radio className="size-3" /> Live console
+        </Link>
       </div>
     </Card>
   )

@@ -39,6 +39,8 @@ export interface Drone {
   lastFlight: string
   homeBase: string
   operatorTeam: string
+  lat: number
+  lng: number
 }
 
 export interface ScanFinding {
@@ -165,6 +167,8 @@ export const DRONES: Drone[] = FACILITIES.flatMap((facility, fi) => {
       lastFlight: `${Math.round(1 + rand() * 6)}d ago`,
       homeBase: `${facility.name} — pad ${i + 1}`,
       operatorTeam: pick(TEAMS, rand),
+      lat: facility.lat + (rand() - 0.5) * 0.01,
+      lng: facility.lng + (rand() - 0.5) * 0.01,
     }
   })
 })
@@ -262,6 +266,10 @@ export function meshSummary() {
 
 export function fleetFor(facilityId: string): Drone[] {
   return DRONES.filter((d) => d.facilityId === facilityId)
+}
+
+export function droneById(droneId: string): Drone | undefined {
+  return DRONES.find((d) => d.id === droneId)
 }
 
 export function missionsFor(facilityId: string): ScanMission[] {

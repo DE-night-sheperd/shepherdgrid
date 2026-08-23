@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Plane, ScanEye } from 'lucide-react'
+import Link from 'next/link'
+import { Plane, Radio, ScanEye } from 'lucide-react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DroneStatusPill } from '@/components/mesh-status'
@@ -70,15 +71,17 @@ export function FacilityDronePanel({ facilityId }: { facilityId: string }) {
         {fleet.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {fleet.map((drone) => (
-              <div
+              <Link
                 key={drone.id}
-                className="flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs"
+                href={`/drones/${drone.id}`}
+                className="flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs transition-colors hover:border-primary/40 hover:bg-primary/5"
               >
                 <Plane className="size-3.5 text-primary" />
                 <span className="font-medium text-foreground">{drone.name}</span>
                 <span className="text-muted-foreground">{drone.sensor}</span>
                 <DroneStatusPill status={drone.status} />
-              </div>
+                <Radio className="size-3 text-muted-foreground" />
+              </Link>
             ))}
           </div>
         )}
